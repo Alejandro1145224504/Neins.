@@ -24,7 +24,7 @@ Abre el dominio público de Railway y selecciona **Iniciar sesión**. Los client
 
 ## Despliegue y datos
 
-El sistema corre en Railway con Tomcat y MySQL. La aplicación debe usar las variables privadas del servicio MySQL; no se debe compartir públicamente `MYSQLPASSWORD` ni dejar habilitado el acceso público a la base. El esquema inicial está en `database/Neins_SQL_FINAL.sql` y el script específico de Railway en `database/Neins_Railway.sql` si está incluido en el paquete de despliegue.
+El sistema corre en Railway con Tomcat y MySQL. La aplicación debe usar las variables privadas del servicio MySQL; no se debe compartir públicamente `MYSQLPASSWORD` ni dejar habilitado el acceso público a la base. Para una instalación nueva usa `database/Neins_Railway.sql`; incluye tablas y procedimientos. Para una base que ya existe, aplica `database/Neins_Procedimientos_CRUD.sql` antes de publicar el nuevo código.
 
 ## Solución rápida de problemas
 

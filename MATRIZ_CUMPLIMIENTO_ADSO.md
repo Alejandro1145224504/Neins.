@@ -6,7 +6,7 @@ Esta matriz traduce los 10 criterios del formato ADSO a evidencias del proyecto.
 |---|---|---|
 | 1 | Conclusión individual verbal, actitudinal y comportamental | Cada integrante prepara una conclusión propia. Usar el guion del `MANUAL_USUARIO.md`; demostrar participación y respeto durante preguntas. |
 | 2 | Interfaz navegable, responsiva, intuitiva y clara | Portada, catálogo, paneles y estilos globales. Sustentar mostrando navegación pública y los paneles en escritorio y móvil; anotar cualquier vista que no se adapte. |
-| 3 | Matriz CRUD al 100% implementada con procedimientos almacenados | **Pendiente técnico:** los DAO consultados ejecutan SQL con `PreparedStatement`; no se encontraron llamadas `CALL` ni procedimientos almacenados. No afirmar que cumple hasta migrar operaciones CRUD de todos los módulos y comprobarlas. |
+| 3 | Matriz CRUD al 100% implementada con procedimientos almacenados | **Implementado en el código:** 46 procedimientos almacenados cubren CRUD de usuarios, clientes, productos, fiados, proveedores, medios de pago, roles y tipos de documento, además de compras a crédito, pagos, validaciones, perfil y cambio de clave. Los DAO, JSP y Servlet ejecutan `CALL` para las operaciones de datos. Se compiló el código Java modificado y no quedan escrituras SQL directas en DAO, JSP o Servlet. **Pendiente operativo:** importar `database/Neins_Procedimientos_CRUD.sql` en la base existente de Railway antes de desplegar el código actualizado y recorrer las operaciones en vivo. |
 | 4 | Informes/reportes en PDF o Excel | Se agregó **Reportes** al panel administrador: resumen, inventario, cartera y clientes. CSV compatible con Excel y opción de imprimir/guardar PDF desde el navegador. |
 | 5 | Manual de usuario socializado | `MANUAL_USUARIO.md` documenta recorridos de cliente, administrador, reportes, errores frecuentes y guion. Preparar una copia para exponer/entregar. |
 | 6 | Proyecto funcionando en servidor web presencialmente | Railway: https://neins-production.up.railway.app/. El acceso público y catálogo se comprobaron previamente; antes de la sustentación revisar también login, CRUD, reportes y conexión MySQL en vivo. |
@@ -17,7 +17,7 @@ Esta matriz traduce los 10 criterios del formato ADSO a evidencias del proyecto.
 
 ## Orden recomendado para cerrar pendientes
 
-1. Terminar procedimientos almacenados para todos los CRUD y hacer que los DAO los invoquen; actualizar tanto la instalación limpia como la migración Railway.
+1. Aplicar `database/Neins_Procedimientos_CRUD.sql` a la base existente de Railway antes de desplegar el código actualizado; las instalaciones nuevas incluyen los procedimientos en los scripts SQL completos.
 2. Proteger y auditar todas las rutas JSP, Servlet y API por rol; comprobar las denegaciones con cuentas cliente y administrador.
 3. Compilar, desplegar la revisión y recorrer registro, login, CRUD, compra/fiado/abono y exportación de los cuatro reportes.
 4. Capturar evidencias sin credenciales visibles y completar los datos del grupo antes de entregar.
