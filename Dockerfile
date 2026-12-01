@@ -1,12 +1,11 @@
 FROM tomcat:10.1-jdk21-temurin
 
-RUN apt-get update \
-    && apt-get install -y --no-install-recommends unzip \
-    && rm -rf /var/lib/apt/lists/* \
-    && rm -rf /usr/local/tomcat/webapps/*
+RUN rm -rf /usr/local/tomcat/webapps/*
 
 COPY app-source.zip /tmp/app-source.zip
-RUN unzip -q /tmp/app-source.zip -d /tmp/app \
+RUN mkdir -p /tmp/app \
+    && cd /tmp/app \
+    && jar -xf /tmp/app-source.zip \
     && cp -a /tmp/app/build/web/. /usr/local/tomcat/webapps/ROOT/ \
     && rm -rf /tmp/app /tmp/app-source.zip
 
