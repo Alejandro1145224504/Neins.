@@ -7,6 +7,7 @@ RUN mkdir -p /tmp/app \
     && cd /tmp/app \
     && jar -xf /tmp/app-source.zip \
     && cp -a /tmp/app/build/web/. /usr/local/tomcat/webapps/ROOT/ \
+    && javac --release 17 -classpath /usr/local/tomcat/webapps/ROOT/WEB-INF/classes:/usr/local/tomcat/lib/servlet-api.jar -d /usr/local/tomcat/webapps/ROOT/WEB-INF/classes /tmp/app/src/java/Servlet/CambiarClaveServlet.java \
     && rm -rf /tmp/app /tmp/app-source.zip
 
 EXPOSE 8080
