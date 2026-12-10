@@ -35,4 +35,8 @@ Si el servicio se llama distinto de `MySQL`, Railway mostrará el nombre correct
 2. Selecciona **Generate Domain**.
 3. Espera a que finalice el deploy y abre el dominio generado.
 
+## 5. Configurar el correo de verificación
+
+En las variables del servicio web configura `BREVO_API_KEY` y `MAIL_FROM` (el remitente debe estar verificado en Brevo). Después de guardar o cambiar variables, aplica los cambios con un despliegue nuevo del servicio para que Tomcat las reciba. El servicio debe quedar en estado **Online** antes de probar el botón de enviar código. No incluyas las claves en el código ni en este archivo.
+
 El usuario inicial de la base limpia es `admin@neins.com` y la contraseña es `admin123`. Cámbiala tras el primer acceso.
